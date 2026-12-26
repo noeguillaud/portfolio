@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOÉ GUILLAUD — graphic work</title><link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet"><style>
+body{margin:0}
+
+.site{--pd:32px;--gp:32px;--st:80px;--mx:10vw;--my:10vh;background:var(--bg);color:var(--fg);font-size:var(--fs);line-height:1.45;font-family:var(--fb);min-height:100vh;display:flex;gap:44px;padding:var(--my) var(--mx);box-sizing:border-box}
+.side{position:sticky;top:var(--my);align-self:flex-start;width:var(--sw,230px);margin-left:21px;flex:none;font-family:var(--ft);box-sizing:border-box}
+.mt,.shade{display:none}.bg{display:none}
+.name{display:block;color:var(--ac);font-family:var(--nf,var(--ft));font-size:var(--nz,38px);line-height:var(--nl,1.05);letter-spacing:var(--ns,0);font-weight:var(--nw,400);text-transform:var(--nu,uppercase);padding:0 0 28px;outline:none;text-decoration:none;overflow-wrap:anywhere}
+.name p,.name div{margin:0}
+.site a.name{color:var(--ac);text-decoration:none}
+.menu{font-size:var(--fs)}
+.site main.wide{max-width:none}
+.menu a{color:inherit;text-decoration:none;display:block;margin:0 0 14px;cursor:pointer;position:relative;padding-left:1.2em}
+.menu .sub{margin:-8px 0 14px .8em}.menu .sub a{margin:0 0 3px}
+.menu a.cur:before{content:"•";position:absolute;left:0;color:var(--ac)}
+.site main{flex:none;width:calc((100% - var(--sw,230px) - 65px)*.9);margin-left:auto;min-width:0;position:relative;overflow-wrap:anywhere}
+.site h1,.site h2{font:400 24px/1.1 var(--ft);color:var(--ti);text-transform:uppercase;margin:0 0 36px;outline:none}
+.site h1.big{max-width:6.3ch;font-size:32px}
+.hd{display:flex;flex-direction:column;align-items:flex-end;text-align:right;margin:0 0 36px}
+.hd.l{align-items:flex-start;text-align:left}.hd.c{align-items:center;text-align:center}
+.hd>*{max-width:100%;box-sizing:border-box}
+.hd h1{margin:0 0 14px}
+.hd .kick{font:400 calc(var(--fs) - 2px)/1.4 var(--ft);text-transform:uppercase;outline:none;white-space:pre-wrap;margin:0 0 6px}
+.hd .bd,.intro.bd{border:1px solid var(--ln);padding:.35em .7em}
+.intro{font-size:var(--fs);margin:0 0 36px;outline:none}
+.grid{display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:var(--gp)}
+.card{border:1px solid var(--ln);margin:0 0 40px;position:relative;box-sizing:border-box;width:var(--w,100%)}
+.card.al-l{margin-right:auto}.card.al-c{margin-left:auto;margin-right:auto}.card.al-r{margin-left:auto}
+.cols{width:100%;display:flex;align-items:flex-start;column-gap:var(--gp)}.col{flex:1 1 0;min-width:0}.cols .col+.col{margin-top:var(--st)}.col .card{margin-bottom:var(--gp)}
+.part{width:100%;margin:8px 0 28px;position:relative}.part h3{font:700 calc(var(--fs) + 3px)/1.3 var(--ft);color:var(--fg);margin:0 0 .5em;outline:none}
+.card.nb{border:0}.card.nb .mz{padding:0}.card.nb .cap{border-top:0;padding-left:0;padding-right:0}
+.mz{padding:var(--pd)}
+.ph{width:100%;aspect-ratio:16/9;background:var(--ph)}
+.mz img,.mz video{width:100%;height:auto;display:block}
+.mz img{cursor:zoom-in}
+.mz iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.vp{position:relative;width:100%;aspect-ratio:16/9;background:var(--ph);overflow:hidden}
+.vp video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vp iframe{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;pointer-events:none;border:0}
+.pb{position:absolute;inset:0;background:none;border:0;padding:0;cursor:pointer;z-index:2}
+.pb i{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border:1px solid var(--ln);background:var(--bg);transition:opacity .15s}
+.pb i:before{content:"";position:absolute;left:25px;top:19px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent var(--fg)}
+.vp.playing .pb i:before{left:22px;top:20px;width:6px;height:24px;border:0;background:var(--fg);box-shadow:14px 0 0 var(--fg)}
+.pgb{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(128,128,128,.25);z-index:3;display:none;cursor:pointer;opacity:0;transition:opacity .25s,height .15s}
+.pgb:before{content:"";position:absolute;left:0;right:0;top:-10px;bottom:0}
+.vp.mv .pgb{opacity:1}.vp.mv .pgb:hover{height:6px}
+.pgb i{display:block;height:100%;width:0;background:var(--ac);pointer-events:none}
+.vp.started .pgb{display:block}
+.vp.playing .pb i{opacity:0}.vp.playing:hover .pb i{opacity:1}
+.cap{border-top:1px solid var(--ln);padding:var(--pd);font-size:var(--fs);line-height:1.35;outline:none;min-height:1.4em}
+.rmr{border-top:1px solid var(--ln);padding:var(--pd)}
+.card.nb .rmr{border:0;padding:12px 0 0}
+.rm{font:400 var(--fs) var(--ft);text-transform:uppercase;color:var(--fg);background:none;border:1px solid var(--ln);padding:.6em 1.1em;cursor:pointer;text-decoration:none;display:inline-block}
+.rm:hover{background:var(--fg);color:var(--bg)}
+.sec{border-bottom:1px solid var(--ln);padding:0 0 40px;margin:0 0 40px;position:relative}
+.sec:last-child{border:0}
+.sec .cap{border:0;padding:0}
+.rich{white-space:normal;overflow-wrap:anywhere}
+.rich p{margin:0 0 1em}.rich>:last-child{margin-bottom:0}
+.rich h3{font:700 1.5em/1.2 var(--ft);margin:0 0 .6em}.rich h4{font:700 1.15em/1.3 var(--ft);margin:0 0 .5em}
+.rich blockquote{margin:0 0 1em;padding-left:1em;border-left:1px solid var(--ln)}.rich ul,.rich ol{margin:0 0 1em;padding-left:1.4em}
+.rich hr{border:0;border-top:1px solid var(--ln);margin:1em 0}
+.site a{color:inherit}
+.lb{position:fixed;inset:0;background:rgba(8,8,8,.9);z-index:1000;display:none;align-items:center;justify-content:center}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:88vh;display:block;box-shadow:0 4px 30px #000a;cursor:default}
+.lb .x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#111;font:20px/40px system-ui;cursor:pointer;padding:0;z-index:2}
+@media(max-width:800px){
+.site{--pd:14px;--mx:14px;--my:14px;flex-direction:column;gap:18px}
+.side{position:sticky;top:0;z-index:50;align-self:stretch;width:auto;margin:calc(var(--my)*-1) calc(var(--mx)*-1) 0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:var(--my) var(--mx) 10px;background:var(--bg)}
+.name{font-size:calc(var(--nz,38px)*.7);padding-bottom:0}
+.bg{display:block;cursor:pointer;width:28px;height:20px;flex:none;position:relative;margin-top:.35em}
+.bg i{position:absolute;left:0;right:0;height:2px;background:var(--fg);transition:transform .2s,opacity .2s}
+.bg i:nth-child(1){top:0}.bg i:nth-child(2){top:9px}.bg i:nth-child(3){top:18px}
+.mt:checked~.top .bg i:nth-child(1){top:9px;transform:rotate(45deg)}
+.mt:checked~.top .bg i:nth-child(2){opacity:0}
+.mt:checked~.top .bg i:nth-child(3){top:9px;transform:rotate(-45deg)}
+.menu{display:none;padding:10px var(--mx) 24px;max-height:calc(100vh - 110px);overflow:auto;box-sizing:border-box}.mt:checked~.menu{display:block;background:#F1F1F1;color:#111}.mt:checked~.top{background:#F1F1F1}.mt:checked~.top .bg i{background:#111}.mt:checked~.shade{display:block;position:fixed;inset:0;z-index:-1;background:rgba(8,8,8,.9)}
+.menu a{margin-bottom:10px}.menu .sub{margin-top:-4px}
+.site h1,.site h2{font-size:20px;margin-bottom:24px}.site h1.big{font-size:26px}
+.hd{margin-bottom:24px}
+.site main{width:auto;margin-left:0}.card{width:100%}.cols{display:block}.cols .col+.col{margin-top:0}
+}
+</style></head><body><div class="site" style="--n:Clair;--bg:#f2f2f2;--fg:#000000;--ac:#3b5bff;--ln:#000000;--ti:#3b5bff;--ph:#000000;--fb:'Source Code Pro',monospace;--ft:'Source Code Pro',monospace;--fs:11px;--sw:200px;--nz:40px;--nl:1;--ns:-2px;--nw:400;--nu:uppercase"><aside class="side"><input type="checkbox" class="mt" id="mt"><div class="top"><a class="name" href="index.html"><p>NOÉ</p><p>GUILLAUD</p></a><label class="bg" for="mt" aria-label="Menu"><i></i><i></i><i></i></label></div><label class="shade" for="mt"></label><nav class="menu"><a href="graphic.html" class="cur">graphic work</a><a href="film.html" class="">filmmaking</a><a href="weird.html" class="">weird</a><a href="about.html" class="">about</a></nav></aside><main><div class="hd r"><h1 class="">GRAPHIC WORK</h1></div><div class="grid"><div class="part" data-ci="0"><h3>Agence France-Presse</h3><div class="ptx rich"><p>visuals created for Agence France-Presse, as an HR Communications trainee </p></div></div><div class="cols"><div class="col"><div class="card al-l" data-ci="1" style="--w:100%"><div class="mz"><img src="https://noeguillaud.github.io/portfolio/chronos-v2.png" alt=""></div><div class="cap rich"><p>AGENCE FRANCE-PRESSE - Internal campaign: New paid leave management tool (proposition 1, v1) - 2026</p><p>© AFP 2026</p></div></div><div class="card al-l" data-ci="3" style="--w:100%"><div class="mz"><img src="https://noeguillaud.github.io/portfolio/chronos-V1.png" alt=""></div><div class="cap rich"><p>AGENCE FRANCE-PRESSE - Internal campaign: New paid leave management tool (proposition 2) - 2026</p><p>© AFP 2026</p></div></div><div class="card al-l" data-ci="5" style="--w:100%"><div class="mz"><img src="https://noeguillaud.github.io/portfolio/chronos-v4.png" alt=""></div><div class="cap rich"><p>AGENCE FRANCE-PRESSE - Internal campaign: New paid leave management tool (proposition 1, v2) - 2026</p><p>© AFP 2026</p></div></div></div><div class="col"><div class="card al-l" data-ci="2" style="--w:100%"><div class="mz"><img src="https://noeguillaud.github.io/portfolio/talent.png" alt=""></div><div class="cap rich"><p>AGENCE FRANCE-PRESSE - Internal campaign: &quot;Training needs assessment&quot; - 2026</p><p>© AFP 2026</p></div></div><div class="card al-l" data-ci="4" style="--w:100%"><div class="mz"><img src="https://noeguillaud.github.io/portfolio/personal-data.png" alt=""></div><div class="cap rich"><p>AGENCE FRANCE-PRESSE - Internal campaign: &quot;Personal details: time for an update!&quot; - 2026</p><p>© AFP 2026</p></div></div><div class="card al-l" data-ci="6" style="--w:100%"><div class="mz"><img src="https://noeguillaud.github.io/portfolio/70ans.png" alt=""></div><div class="cap rich"><p>AGENCE FRANCE-PRESSE - Celebration of 70 years of independence status - 2027</p><p>© AFP 2026</p></div></div></div></div><div class="card al-l" data-ci="7" style="--w:100%"><div class="mz"><img src="https://noeguillaud.github.io/portfolio/layout.png" alt=""></div><div class="cap rich"><p>AGENCE FRANCE-PRESSE - Development of a visual brand-guidelines companion</p><p>© AFP 2026</p></div></div><div class="part" data-ci="8"><h3>IKEA</h3></div><div class="card al-l" data-ci="9" style="--w:100%"><div class="mz"><img src="https://noeguillaud.github.io/portfolio/ikea.png" alt=""></div><div class="cap rich"><p>IKEA - internal training booklet, created for IKEA-store employees</p></div></div><div class="part" data-ci="10"><h3>Personal work</h3></div><div class="cols"><div class="col"><div class="card al-l" data-ci="11" style="--w:100%"><div class="mz"><img src="https://noeguillaud.github.io/portfolio/cph.png" alt=""></div><div class="cap rich"><p>COPENHAGEN, DENMARK - 2025</p></div></div><div class="card al-l" data-ci="13" style="--w:100%"><div class="mz"><img src="https://noeguillaud.github.io/portfolio/cphdaytrip.jpg" alt=""></div><div class="cap rich"><p>COPENHAGEN, DENMARK - 2025</p></div></div><div class="card al-l" data-ci="15" style="--w:100%"><div class="mz"><img src="https://noeguillaud.github.io/portfolio/too-late.jpg" alt=""></div><div class="cap rich"><p>LUND, SWEDEN - 2025</p></div></div></div><div class="col"><div class="card al-l" data-ci="12" style="--w:100%"><div class="mz"><img src="https://noeguillaud.github.io/portfolio/malmo.png" alt=""></div><div class="cap rich"><p>MALMÖ, SWEDEN - 2025</p></div></div><div class="card al-l" data-ci="14" style="--w:100%"><div class="mz"><img src="https://noeguillaud.github.io/portfolio/valborg.jpg" alt=""></div><div class="cap rich"><p>LUND, SWEDEN - 2025</p></div></div></div></div><div class="part" data-ci="16"><h3>Uni</h3></div><div class="cols"><div class="col"><div class="card al-l" data-ci="17" style="--w:100%"><div class="mz"><img src="https://noeguillaud.github.io/portfolio/game1.png" alt=""></div><div class="cap rich"><p>semester 2 project - front page. aalborg university, denmark - 2026</p></div></div><div class="card al-l" data-ci="19" style="--w:100%"><div class="mz"><img src="https://noeguillaud.github.io/portfolio/CCG3.png" alt=""></div><div class="cap rich"><p>semester 3 project - front page. aalborg university, denmark - 2026</p></div></div></div><div class="col"><div class="card al-l" data-ci="18" style="--w:100%"><div class="mz"><img src="https://noeguillaud.github.io/portfolio/state_blindness_fp.1.png" alt=""></div><div class="cap rich"><p>classmate&#39;s semester project, designed front-page. aalborg university, denmark - 2026</p></div></div><div class="card al-l" data-ci="20" style="--w:100%"><div class="mz"><img src="https://noeguillaud.github.io/portfolio/COMMS_VISUAL_ASSETS.png" alt=""></div><div class="cap rich"><p>THE SOCIAL BOARD FOR CULTURE, COMMUNICATION &amp; GLOBALIZATION - class event - 2026</p></div></div></div></div><div class="part" data-ci="21"><h3>Other</h3><div class="ptx rich"><p>cd booklet designed for mixtapes</p></div></div><div class="cols"><div class="col"><div class="card al-l" data-ci="22" style="--w:100%"><div class="mz"><img src="https://noeguillaud.github.io/portfolio/call.png" alt=""></div><div class="cap rich"><p>mixtape 01 - 2024</p></div></div><div class="card al-l" data-ci="24" style="--w:100%"><div class="mz"><img src="https://noeguillaud.github.io/portfolio/strange.png" alt=""></div><div class="cap rich"><p>mixtape 02 - 2024</p></div></div></div><div class="col"><div class="card al-l" data-ci="23" style="--w:100%"><div class="mz"><img src="https://noeguillaud.github.io/portfolio/somewhere.png" alt=""></div><div class="cap rich"><p>mixtape 03 - 2023</p></div></div></div></div><div class="part" data-ci="25"><h3></h3><div class="ptx rich"><p>© noé guillaud 2022-2026</p></div></div></div></main></div><script>(function RT_(){let lb;
+ const mkEl=h=>{const d=document.createElement('div');d.innerHTML=h;return d.firstChild};
+ const lock=on=>{document.documentElement.style.overflow=on?'hidden':''};
+ function zoom(src){if(!lb){lb=mkEl('<div class="lb"><button class="x" aria-label="Fermer">✕</button><img alt=""></div>');document.body.append(lb);lb.addEventListener('click',e=>{if(e.target.tagName!='IMG')zclose()})}lb.querySelector('img').src=src;lb.classList.add('on');lock(1)}
+ function zclose(){if(lb)lb.classList.remove('on');lock(0)}
+ const prog=(w,p)=>{const i=w.querySelector('.pgb i');if(i)i.style.width=Math.max(0,Math.min(100,p||0))+'%'};
+ function vinit(w){const f=w.querySelector('iframe');if(!f||f._i)return;f._i=1;const m=o=>f.contentWindow.postMessage(JSON.stringify(o),'*');
+  if(w.dataset.vk=='vimeo')['play','pause','finish','timeupdate'].forEach(v=>m({method:'addEventListener',value:v}));else m({event:'listening',id:1,channel:'widget'})}
+ function vplay(w,on){const k=w.dataset.vk;
+  if(on)document.querySelectorAll('.vp.playing').forEach(o=>{if(o!==w)vplay(o,false)});
+  if(k=='v'){const v=w.querySelector('video');on?v.play():v.pause()}
+  else{vinit(w);const f=w.querySelector('iframe').contentWindow;f.postMessage(k=='vimeo'?JSON.stringify({method:on?'play':'pause'}):JSON.stringify({event:'command',func:on?'playVideo':'pauseVideo',args:''}),'*')}
+  w.classList.toggle('playing',on);if(on)w.classList.add('started')}
+ function seek(w,fr){const k=w.dataset.vk;if(k=='v'){const v=w.querySelector('video');if(v.duration)v.currentTime=fr*v.duration}else if(w._d){const t=fr*w._d,f=w.querySelector('iframe').contentWindow;f.postMessage(k=='vimeo'?JSON.stringify({method:'setCurrentTime',value:t}):JSON.stringify({event:'command',func:'seekTo',args:[t,true]}),'*');prog(w,fr*100)}}
+ document.addEventListener('load',e=>{const f=e.target;if(f.tagName=='IFRAME'&&f.closest&&f.closest('.vp'))vinit(f.closest('.vp'))},true);
+ document.addEventListener('timeupdate',e=>{const v=e.target,w=v.closest&&v.closest('.vp');if(w&&v.duration)prog(w,v.currentTime/v.duration*100)},true);
+ document.addEventListener('ended',e=>{const w=e.target.closest&&e.target.closest('.vp');if(w){w.classList.remove('playing');prog(w,0)}},true);
+ addEventListener('message',e=>{let d=e.data;if(typeof d=='string'){try{d=JSON.parse(d)}catch(x){return}}if(!d||typeof d!='object')return;
+  const f=[...document.querySelectorAll('.vp iframe')].find(i=>i.contentWindow===e.source);if(!f)return;const w=f.closest('.vp');
+  if(d.event=='timeupdate'&&d.data){w._d=d.data.duration;prog(w,d.data.percent*100)}
+  else if(d.event=='play'){document.querySelectorAll('.vp.playing').forEach(o=>{if(o!==w)vplay(o,false)});w.classList.add('playing','started')}
+  else if(d.event=='pause')w.classList.remove('playing');
+  else if(d.event=='finish'){w.classList.remove('playing');prog(w,0)}
+  else if(d.event=='infoDelivery'&&d.info){if(d.info.duration)w._d=d.info.duration;if(w._d&&d.info.currentTime!=null)prog(w,d.info.currentTime/w._d*100);if(d.info.playerState===0){w.classList.remove('playing');prog(w,0)}}});
+ ['mousemove','touchstart'].forEach(t=>document.addEventListener(t,e=>{const w=e.target.closest&&e.target.closest('.vp');if(!w)return;w.classList.add('mv');clearTimeout(w._m);w._m=setTimeout(()=>w.classList.remove('mv'),1500)},{passive:true}));
+ document.addEventListener('keydown',e=>{if(e.key=='Escape')zclose()});
+ document.addEventListener('click',e=>{const bar=e.target.closest('.vp .pgb');if(bar){const r=bar.getBoundingClientRect();seek(bar.closest('.vp'),(e.clientX-r.left)/r.width);return}const pb=e.target.closest('.vp .pb');if(pb){const w=pb.closest('.vp');vplay(w,!w.classList.contains('playing'));return}
+  if(document.querySelector('.site.ed'))return;const im=e.target.closest('.mz img');if(im)zoom(im.currentSrc||im.src)});
+ return{}})();</script></body></html>
